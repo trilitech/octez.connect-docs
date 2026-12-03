@@ -240,7 +240,7 @@ export const runBeaconCode = (
 };
 
 export const copyShareUrl = (input: string) => {
-  const url = `https://${window.location.host}/playground?code=${btoa(input)}`;
+  const url = `https://${window.location.host}/playground?code=${encodeURIComponent(btoa(input))}`;
 
   navigator.clipboard
     .writeText(url)

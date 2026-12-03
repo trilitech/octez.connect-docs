@@ -7,7 +7,6 @@ import { ExecutionState } from "../ExecutionState";
 
 import BrowserOnly from "@docusaurus/BrowserOnly";
 import ErrorBoundary from "@docusaurus/ErrorBoundary";
-import DOMPurify from "dompurify";
 
 const defaultCode = `import { DAppClient, BeaconEvent } from "@tezos-x/octez.connect-sdk";
 
@@ -34,15 +33,18 @@ function Playground() {
 
   const urlParams = new URLSearchParams(window.location.search);
   let linkCode: string | null = null;
+  let linkCodeUnreadable = false;
   try {
-    linkCode = urlParams.has("code") ? atob(urlParams.get("code")) : null;
+    // Old share links put raw base64 in the URL, so "+" arrives as a space: put it back.
+    linkCode = urlParams.has("code")
+      ? atob(urlParams.get("code").replace(/ /g, "+"))
+      : null;
   } catch {
-    // Bad base64 in the link: ignore it and show the default code.
+    // Bad base64 in the link: show the default code and say so.
+    linkCodeUnreadable = true;
   }
   const codeFromLink = linkCode !== null;
-  const initialCode = DOMPurify.sanitize(linkCode ?? defaultCode, {
-    USE_PROFILES: { html: true },
-  });
+  const initialCode = linkCode ?? defaultCode;
 
   const [input, setInput] = useState(initialCode);
   // Code from a ?code= link may come from anyone, so ask before the first run.
@@ -138,6 +140,12 @@ function Playground() {
                 <strong>This code came from a link.</strong> Only run code you
                 trust. Read it before you click Run Code; you will be asked to
                 confirm.
+              </div>
+            )}
+            {linkCodeUnreadable && (
+              <div role="alert" className="alert alert--danger margin--sm">
+                Couldn't read the code in this link, so the default code is
+                shown instead.
               </div>
             )}
             <div className={classnames(styles.runbox)}>
