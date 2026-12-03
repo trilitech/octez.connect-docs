@@ -7,7 +7,6 @@ import { ExecutionState } from "../ExecutionState";
 
 import BrowserOnly from "@docusaurus/BrowserOnly";
 import ErrorBoundary from "@docusaurus/ErrorBoundary";
-import DOMPurify from "dompurify";
 
 const defaultCode = `import { DAppClient, BeaconEvent } from "@tezos-x/octez.connect-sdk";
 
@@ -33,12 +32,23 @@ function Playground() {
   }
 
   const urlParams = new URLSearchParams(window.location.search);
-  const initialCode = DOMPurify.sanitize(
-    urlParams.has("code") ? atob(urlParams.get("code")) : defaultCode,
-    { USE_PROFILES: { html: true } },
-  );
+  let linkCode: string | null = null;
+  let linkCodeUnreadable = false;
+  try {
+    // Old share links put raw base64 in the URL, so "+" arrives as a space: put it back.
+    linkCode = urlParams.has("code")
+      ? atob(urlParams.get("code").replace(/ /g, "+"))
+      : null;
+  } catch {
+    // Bad base64 in the link: show the default code and say so.
+    linkCodeUnreadable = true;
+  }
+  const codeFromLink = linkCode !== null;
+  const initialCode = linkCode ?? defaultCode;
 
   const [input, setInput] = useState(initialCode);
+  // Code from a ?code= link may come from anyone, so ask before the first run.
+  const [linkCodeUntrusted, setLinkCodeUntrusted] = useState(codeFromLink);
   const [output, setOutput] = useState("");
   const [executionState, setExecutionState] = useState(ExecutionState.INIT);
 
@@ -86,6 +96,15 @@ function Playground() {
           if (executionState === ExecutionState.STARTED) {
             return;
           }
+          if (linkCodeUntrusted) {
+            const ok = window.confirm(
+              "This code came from a link, not from this site. It runs with full access to this page. Only run code you trust.\n\nRun it anyway?",
+            );
+            if (!ok) {
+              return;
+            }
+            setLinkCodeUntrusted(false);
+          }
           await clear();
           setExecutionState(ExecutionState.STARTED);
           await runBeaconCode(input, setOutput);
@@ -112,6 +131,23 @@ function Playground() {
             description="Beacon Playground"
             noFooter={true}
           >
+            {linkCodeUntrusted && (
+              <div
+                role="alert"
+                className="alert alert--warning margin--sm"
+                data-testid="link-code-warning"
+              >
+                <strong>This code came from a link.</strong> Only run code you
+                trust. Read it before you click Run Code; you will be asked to
+                confirm.
+              </div>
+            )}
+            {linkCodeUnreadable && (
+              <div role="alert" className="alert alert--danger margin--sm">
+                Couldn't read the code in this link, so the default code is
+                shown instead.
+              </div>
+            )}
             <div className={classnames(styles.runbox)}>
               <button
                 onClick={execute}
