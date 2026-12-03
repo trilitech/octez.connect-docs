@@ -60,7 +60,10 @@ runs:
         </html>
         EOF
 
+    # PRs from forks get no secrets: build only, skip the upload.
+    # Pushes to main always upload, so missing keys there still fail loudly.
     - name: Configure AWS Credentials
+      if: github.event_name != 'pull_request' || inputs.aws-access-key-id != ''
       uses: aws-actions/configure-aws-credentials@v4
       with:
         aws-access-key-id: ${{ inputs.aws-access-key-id }}
@@ -68,11 +71,13 @@ runs:
         aws-region: ${{ inputs.aws-region }}
 
     - name: Sync to S3
+      if: github.event_name != 'pull_request' || inputs.aws-access-key-id != ''
       shell: bash
       run: |
         aws s3 sync ./build s3://${{ inputs.s3-bucket-name }}/ --delete
 
     - name: Invalidate CloudFront
+      if: github.event_name != 'pull_request' || inputs.aws-access-key-id != ''
       shell: bash
       run: |
         aws cloudfront create-invalidation --distribution-id ${{ inputs.cloudfront-distribution-id }} --paths "/*"
