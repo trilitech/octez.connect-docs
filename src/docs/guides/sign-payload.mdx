@@ -12,11 +12,11 @@ This page provides some examples for signing payloads in different formats: HEX 
 
 Since version 5.0.6, octez.connect checks that the payload of a sign request matches its signing type, both in the dApp (`requestSignPayload` throws) and in wallets built on `WalletClient` (the request is answered with an error and never reaches the wallet application):
 
-| Signing type            | Accepted payload                                                                                                                                                                                                                    |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SigningType.MICHELINE` | Even-length hex string starting with `05`                                                                                                                                                                                                       |
-| `SigningType.OPERATION` | Even-length hex string starting with `03`                                                                                                                                                                                                       |
-| `SigningType.RAW`       | Any non-empty string, **except** one starting with `03` followed by two hex digits, whatever comes after (for example `03ab`, `03abcd ` or `03abzz`). Such a payload is an operation and must be sent with `SigningType.OPERATION`. |
+| Signing type            | Accepted payload                                                                                                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SigningType.MICHELINE` | Even-length hex string starting with `05`                                                                                                                                                                                            |
+| `SigningType.OPERATION` | Even-length hex string starting with `03`                                                                                                                                                                                            |
+| `SigningType.RAW`       | Any non-empty string, **except** one starting with `03` followed by two hex digits, whatever comes after (for example `03ab`, `03abcd `, or `03abzz`). Such a payload is an operation and must be sent with `SigningType.OPERATION`. |
 
 - An optional `0x` prefix is accepted. For `MICHELINE` and `OPERATION` it is removed before the request is sent to the wallet.
 - If `signingType` is omitted, it defaults to `SigningType.RAW`. A value that is not one of the three signing types is an error.
