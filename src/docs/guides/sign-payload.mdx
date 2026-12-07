@@ -14,8 +14,8 @@ Since version 5.0.6, octez.connect checks that the payload of a sign request mat
 
 | Signing type            | Accepted payload                                                                                                                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SigningType.MICHELINE` | Hex string starting with `05`                                                                                                                                                                                                       |
-| `SigningType.OPERATION` | Hex string starting with `03`                                                                                                                                                                                                       |
+| `SigningType.MICHELINE` | Even-length hex string starting with `05`                                                                                                                                                                                                       |
+| `SigningType.OPERATION` | Even-length hex string starting with `03`                                                                                                                                                                                                       |
 | `SigningType.RAW`       | Any non-empty string, **except** one starting with `03` followed by two hex digits, whatever comes after (for example `03ab`, `03abcd ` or `03abzz`). Such a payload is an operation and must be sent with `SigningType.OPERATION`. |
 
 - An optional `0x` prefix is accepted. For `MICHELINE` and `OPERATION` it is removed before the request is sent to the wallet.
