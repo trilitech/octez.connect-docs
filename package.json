@@ -36,6 +36,7 @@
     "@tezos-x/octez.js-dapp-wallet": "^25.0.0",
     "@tezos-x/octez.js-rpc": "^25.0.0",
     "clsx": "^2.1.1",
+    "docusaurus-biel": "^1.0.15",
     "dompurify": "^3.2.4",
     "mermaid": "^10.9.5",
     "prism-react-renderer": "^2.3.1",

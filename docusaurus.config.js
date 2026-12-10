@@ -4,6 +4,13 @@ const path = require("path");
 const rootPackageJson = require("./package.json");
 import { themes as prismThemes } from "prism-react-renderer";
 
+const BIEL_PROJECT = "w30c27l8fg";
+const BIEL_WARNING =
+  'AI-generated answers may contain errors. Verify the information before use. For more information, see <a href="https://docs.etherlink.com/overview/chatbot">Using the chatbot</a>.';
+const BIEL_SEARCH_HEADER_TITLE =
+  "Search or use AI to learn about octez.connect and Tezos";
+const BIEL_SEARCH_BOX_TEXT = "Search all docs/Ask AI";
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "Octez Connect Docs",
@@ -58,6 +65,23 @@ const config = {
             from: ["/supported-wallets.html", "/beacon/wallets"], // string | string[]
           },
         ],
+      },
+    ],
+    [
+      "docusaurus-biel",
+      {
+        project: BIEL_PROJECT,
+        headerTitle: "octez.connect/Tezos documentation chatbot (beta)",
+        buttonPosition: "center-right",
+        version: "latest",
+        // The widget expects a JSON string: with an array, it fails to parse the questions
+        suggestedQuestions: JSON.stringify([
+          "How do I migrate from Beacon?",
+          "How do I connect my dApp to a wallet?",
+        ]),
+        welcomeMessage:
+          "Hi! How can I help you learn about octez.connect and Tezos?",
+        footerText: BIEL_WARNING,
       },
     ],
   ],
