@@ -19,8 +19,9 @@ const config = {
   favicon: "img/favicon.ico",
 
   customFields: {
-    octezConnectSdkVersion:
-      rootPackageJson?.dependencies?.["@tezos-x/octez.connect-sdk"],
+    octezConnectSdkVersion: rootPackageJson?.dependencies?.[
+      "@tezos-x/octez.connect-sdk"
+    ]?.replace(/^[\^~]/, ""),
     algoliaSearchBoxText: ALGOLIA_SEARCH_BOX_TEXT,
   },
 
