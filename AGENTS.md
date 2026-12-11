@@ -5,6 +5,8 @@ This repository contains the documentation for octez.connect, developed in <http
 File README.md explains how the documentation website is built and deployed.
 
 Beware that files under `docs/` are generated, do not edit them. Rather, edit the source files under `src/`.
+After editing files under `src/docs/`, regenerate `docs/` with `npm run embed-code` (also run by `npm run build`).
+Running `docusaurus build` alone builds from the existing `docs/`, which may be stale.
 
 ## Links between doc pages
 
