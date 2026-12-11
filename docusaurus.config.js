@@ -10,7 +10,7 @@ const BIEL_WARNING =
 const BIEL_SEARCH_HEADER_TITLE =
   "Search or use AI to learn about octez.connect and Tezos";
 const BIEL_SEARCH_BOX_TEXT = "Search all docs/Ask AI";
-const ALGOLIA_SEARCH_BOX_TEXT = "Search octez.connect docs";
+const ALGOLIA_SEARCH_BOX_TEXT = "Search octez.connect";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
