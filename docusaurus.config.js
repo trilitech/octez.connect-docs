@@ -10,6 +10,7 @@ const BIEL_WARNING =
 const BIEL_SEARCH_HEADER_TITLE =
   "Search or use AI to learn about octez.connect and Tezos";
 const BIEL_SEARCH_BOX_TEXT = "Search all docs/Ask AI";
+const ALGOLIA_SEARCH_BOX_TEXT = "Search octez.connect docs";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -20,6 +21,7 @@ const config = {
   customFields: {
     octezConnectSdkVersion:
       rootPackageJson?.dependencies?.["@tezos-x/octez.connect-sdk"],
+    algoliaSearchBoxText: ALGOLIA_SEARCH_BOX_TEXT,
   },
 
   // Set the production url of your site here
@@ -157,6 +159,10 @@ const config = {
             label: "GitHub",
             position: "right",
           },
+          {
+            type: "search",
+            position: "right",
+          },
         ],
       },
       footer: {
@@ -224,6 +230,22 @@ const config = {
         additionalLanguages: ["kotlin", "groovy", "swift", "ruby"],
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+      },
+      metadata: [
+        { name: "algolia-site-verification", content: "D73F4509CC837981" },
+      ],
+      algolia: {
+        // The application ID provided by Algolia
+        appId: process.env.NEXT_PUBLIC_DOCSEARCH_APP_ID || "3XU399N3JS",
+        // Public API key: it is safe to commit it
+        apiKey:
+          process.env.NEXT_PUBLIC_DOCSEARCH_API_KEY ||
+          "92eed4384e60adb9f4ee767822637a12",
+        indexName:
+          process.env.NEXT_PUBLIC_DOCSEARCH_INDEX_NAME || "octez.connect",
+        contextualSearch: true,
+        searchPagePath: false,
+        disableUserPersonalization: true,
       },
     }),
 };
