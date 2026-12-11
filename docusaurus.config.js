@@ -29,6 +29,9 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: "/",
+  // Pages are served as path/index.html, so S3 redirects path to path/:
+  // use the slash-ending URLs everywhere (links, sitemap) to avoid redirects
+  trailingSlash: true,
   themes: ["@docusaurus/theme-live-codeblock"],
 
   // GitHub pages deployment config.
