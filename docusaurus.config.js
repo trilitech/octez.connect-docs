@@ -245,7 +245,7 @@ const config = {
           process.env.NEXT_PUBLIC_DOCSEARCH_API_KEY ||
           "92eed4384e60adb9f4ee767822637a12",
         indexName:
-          process.env.NEXT_PUBLIC_DOCSEARCH_INDEX_NAME || "octez.connect",
+          process.env.NEXT_PUBLIC_DOCSEARCH_INDEX_NAME || "octez.connect-docs",
         contextualSearch: true,
         searchPagePath: false,
         disableUserPersonalization: true,
