@@ -6,6 +6,10 @@ The RPC URL that is provided by the dApp can be an insecure http:// connection. 
 
 Especially the wallet should care about this and potentially show a warning to the user if the RPC URL is not a secure https:// URL.
 
+## Request senders
+
+Since version 5.0.6, `WalletClient` checks that the `senderId` written in a request belongs to the peer whose connection delivered it (P2P, WalletConnect and browser extension). A request that fails this check is answered with `BeaconErrorType.PARAMETERS_INVALID_ERROR` and never reaches your callback: it is not acknowledged and nothing is stored for it. Likewise, a disconnect message only removes the peer it arrived from, so one dApp cannot disconnect another.
+
 ## Signing payloads
 
 A sign request carries a hex `payload` and a `signingType`. Treat the payload as untrusted input from the dApp and decide what to show the user from its content, not from the label alone.
